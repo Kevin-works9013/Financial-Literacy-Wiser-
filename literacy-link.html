@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Literacy Link</title>
+<style>
+:root {
+  --gold: #E8A820;
+  --gold-light: #F5C842;
+  --teal: #1A6B6B;
+  --teal-dark: #0F4040;
+  --teal-light: #2A9090;
+  --cream: #FAF6EE;
+  --text: #1C1C1C;
+  --muted: #5A5A5A;
+  --white: #FFFFFF;
+  --border: #E0DAD0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--teal-dark);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px;box-shadow:0 2px 20px rgba(0,0,0,.3);}
+.nav-logo{font-size:1.2rem;font-weight:800;color:var(--gold);}
+.nav-logo span{color:#fff;}
+.nav-links{display:flex;gap:.5rem;}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;font-weight:600;padding:.5rem 1rem;border-radius:6px;transition:all .2s;}
+.nav-links a:hover{background:var(--gold);color:var(--teal-dark);}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,var(--teal-dark) 0%,var(--teal) 60%,#1E8080 100%);display:flex;align-items:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-inner{max-width:900px;margin:0 auto;position:relative;z-index:1;text-align:center;}
+.hero-badge{display:inline-block;background:rgba(232,168,32,.2);border:1px solid rgba(232,168,32,.4);color:var(--gold-light);font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem 1.2rem;border-radius:100px;margin-bottom:1.5rem;}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:1rem;}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn{padding:.85rem 2rem;border-radius:8px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;border:none;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-gold{background:var(--gold);color:var(--teal-dark);}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-outline{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-top:4rem;}
+.stat-num{font-size:2rem;font-weight:800;color:var(--gold);display:block;}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.container{max-width:1100px;margin:0 auto;}
+.sec-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--teal);margin-bottom:.5rem;}
+.sec-title{font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;line-height:1.15;margin-bottom:1rem;}
+.sec-desc{color:var(--muted);font-size:1rem;line-height:1.7;max-width:560px;}
+
+/* TABS */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem;}
+.tab-btn{padding:.5rem 1.1rem;border-radius:100px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
+.tab-btn:hover{border-color:var(--teal);color:var(--teal);}
+.tab-btn.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+
+/* TOPIC GRID */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;}
+.topic-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.8rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.topic-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .3s;}
+.topic-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.1);}
+.topic-card:hover::before{transform:scaleX(1);}
+.topic-icon{font-size:2rem;margin-bottom:.8rem;display:block;}
+.topic-card h3{font-size:1.05rem;font-weight:700;margin-bottom:.5rem;}
+.topic-card p{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;}
+.read-more{font-size:.83rem;font-weight:700;color:var(--teal);}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(10,30,30,.7);align-items:center;justify-content:center;padding:1.5rem;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:20px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--border);border:none;width:32px;height:32px;border-radius:50%;font-size:1.2rem;cursor:pointer;}
+.modal-icon{font-size:2.5rem;margin-bottom:.8rem;}
+.modal h2{font-size:1.4rem;font-weight:800;margin-bottom:.3rem;}
+.modal-cat{display:inline-block;background:rgba(26,107,107,.1);color:var(--teal);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .7rem;border-radius:100px;margin-bottom:1rem;}
+.modal-body{font-size:.93rem;line-height:1.75;color:var(--muted);}
+.modal-body strong{color:var(--text);}
+.tip{background:rgba(232,168,32,.1);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:1rem 0;color:var(--text);font-size:.9rem;}
+.modal-body ul{padding-left:1.2rem;margin:.7rem 0;}
+.modal-body li{margin-bottom:.4rem;}
+
+/* QUIZ */
+#quiz{background:linear-gradient(180deg,#F0EDE5 0%,var(--cream) 100%);}
+.quiz-wrap{max-width:740px;margin:0 auto;}
+.quiz-card{background:#fff;border-radius:20px;padding:2.5rem;box-shadow:0 8px 40px rgba(0,0,0,.08);min-height:380px;display:flex;flex-direction:column;}
+.quiz-start-inner{text-align:center;padding:1rem;}
+.quiz-start-inner h3{font-size:1.5rem;font-weight:800;margin-bottom:.6rem;}
+.quiz-start-inner p{color:var(--muted);line-height:1.6;margin-bottom:1.5rem;}
+.cat-chips{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem;}
+.cat-chip{padding:.45rem 1rem;border-radius:100px;border:2px solid var(--border);background:#fff;font-family:inherit;font-size:.83rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;}
+.cat-chip:hover{border-color:var(--teal);color:var(--teal);}
+.cat-chip.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+.prog-wrap{margin-bottom:1.5rem;}
+.prog-row{display:flex;justify-content:space-between;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;}
+.prog-bar{height:6px;background:var(--border);border-radius:100px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:100px;transition:width .4s ease;}
+.q-cat{display:inline-block;background:rgba(26,107,107,.1);color:var(--teal);font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.2rem .7rem;border-radius:100px;margin-bottom:.8rem;}
+.q-text{font-size:1.15rem;font-weight:700;line-height:1.45;margin-bottom:1.3rem;flex:1;}
+.options{display:flex;flex-direction:column;gap:.65rem;margin-bottom:1.2rem;}
+.opt{display:flex;align-items:flex-start;gap:.8rem;padding:.85rem 1rem;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:500;background:#fff;text-align:left;width:100%;transition:all .2s;}
+.opt:hover:not([disabled]){border-color:var(--teal);background:rgba(26,107,107,.04);}
+.opt.correct{border-color:#2E7D32;background:rgba(46,125,50,.08);color:#2E7D32;}
+.opt.wrong{border-color:#C62828;background:rgba(198,40,40,.08);color:#C62828;}
+.opt[disabled]{cursor:default;}
+.opt-letter{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;}
+.opt.correct .opt-letter{background:#2E7D32;color:#fff;}
+.opt.wrong .opt-letter{background:#C62828;color:#fff;}
+.feedback{padding:.9rem 1.1rem;border-radius:10px;font-size:.88rem;line-height:1.6;margin-bottom:1rem;display:none;}
+.feedback.show{display:block;}
+.feedback.c{background:rgba(46,125,50,.1);color:#1B5E20;border-left:3px solid #2E7D32;}
+.feedback.w{background:rgba(198,40,40,.08);color:#7F1D1D;border-left:3px solid #C62828;}
+.quiz-nav{display:flex;justify-content:flex-end;}
+.btn-teal{background:var(--teal);color:#fff;}
+.btn-teal:hover{background:var(--teal-dark);transform:translateY(-2px);}
+
+/* RESULTS */
+.results{text-align:center;}
+.score-ring{width:130px;height:130px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.2rem;position:relative;}
+.score-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);}
+.ring-inner{position:relative;z-index:1;}
+.score-num{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1;}
+.score-of{font-size:.85rem;color:var(--muted);}
+.res-msg{font-size:1.25rem;font-weight:700;margin-bottom:.4rem;}
+.res-sub{color:var(--muted);font-size:.92rem;margin-bottom:1.5rem;}
+.breakdown{text-align:left;}
+.bd-item{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.88rem;}
+.bd-item:last-child{border-bottom:none;}
+.bd-c{color:#2E7D32;font-weight:700;}
+.bd-w{color:#C62828;font-weight:700;}
+.res-btns{display:flex;gap:.75rem;justify-content:center;margin-top:1.8rem;flex-wrap:wrap;}
+
+/* ABOUT */
+#about{background:var(--teal-dark);text-align:center;}
+.about-inner{max-width:700px;margin:0 auto;}
+blockquote{font-size:clamp(1.2rem,3vw,1.7rem);font-style:italic;color:#fff;line-height:1.5;margin-bottom:1.2rem;}
+.quote-src{color:rgba(255,255,255,.5);font-size:.88rem;margin-bottom:2.5rem;}
+.about-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.2rem;}
+.acard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.4rem;text-align:left;}
+.acard-icon{font-size:1.6rem;margin-bottom:.6rem;}
+.acard h4{font-size:.93rem;font-weight:700;color:#fff;margin-bottom:.3rem;}
+.acard p{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6;}
+
+/* FOOTER */
+footer{background:#0A2020;padding:2rem;text-align:center;color:rgba(255,255,255,.35);font-size:.8rem;}
+footer strong{color:var(--gold);}
+
+@media(max-width:600px){
+  nav{padding:0 1rem;}
+  .quiz-card{padding:1.5rem;}
+  .modal{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Literacy<span>Link</span></div>
+  <div class="nav-links">
+    <a href="#learn">Learn</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">Breaking Barriers &middot; Building Wealth</div>
+    <h1>Money knowledge<br>belongs to <em>everyone.</em></h1>
+    <p class="hero-sub">No jargon. No judgment. Plain-language financial education built for immigrant families, first-generation students, and anyone the system left out.</p>
+    <div class="hero-ctas">
+      <a href="#learn" class="btn btn-gold">&#128218; Start Learning</a>
+      <a href="#quiz" class="btn btn-outline">&#129504; Test Your Knowledge</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="stat-num">5</span><span class="stat-label">Generations to close the gap</span></div>
+      <div><span class="stat-num">57%</span><span class="stat-label">Americans are financially literate</span></div>
+      <div><span class="stat-num">&#8734;</span><span class="stat-label">Potential with the right knowledge</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="learn">
+  <div class="container">
+    <div class="sec-label">Financial Education</div>
+    <h2 class="sec-title">Learn the basics, plainly.</h2>
+    <p class="sec-desc" style="margin-bottom:2rem">Every topic explained like a trusted friend is talking to you — no confusing terms, no assumptions.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="topic-grid" id="topicGrid"></div>
+  </div>
+</section>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="mClose">&#10005;</button>
+    <div class="modal-icon" id="mIcon"></div>
+    <h2 id="mTitle"></h2>
+    <span class="modal-cat" id="mCat"></span>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<section id="quiz">
+  <div class="quiz-wrap">
+    <div style="text-align:center;margin-bottom:2rem">
+      <div class="sec-label" style="justify-content:center;display:block">Knowledge Check</div>
+      <h2 class="sec-title">Test what you know</h2>
+      <p class="sec-desc" style="margin:0 auto;text-align:center">Every question explains the answer so you learn no matter what.</p>
+    </div>
+    <div class="quiz-card" id="quizCard"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <blockquote>"The world is changing really fast and it can just be expected for people to have the skills to make financial decisions that have critical life long impacts."</blockquote>
+    <p class="quote-src">— Annamaria Lusardi, Professor of Finance, Stanford University</p>
+    <div class="about-cards">
+      <div class="acard"><div class="acard-icon">&#127757;</div><h4>Built for Immigrants</h4><p>Navigating a new financial system is hard. This platform meets you where you are.</p></div>
+      <div class="acard"><div class="acard-icon">&#128172;</div><h4>Plain Language</h4><p>No jargon. No gatekeeping. Clear explanations that respect your intelligence.</p></div>
+      <div class="acard"><div class="acard-icon">&#127807;</div><h4>Generational Change</h4><p>Financial literacy is a tool for breaking cycles of poverty across generations.</p></div>
+    </div>
+    <p style="margin-top:2rem;font-size:.82rem;color:rgba(255,255,255,.35)">A Duke WISER Global Health Advocacy Research Project &middot; Kevin Agyemang, NCSSM</p>
+  </div>
+</section>
+
+<footer>
+  <strong>Literacy Link</strong> &mdash; Financial Sovereignty. Culturally Competent Education.<br>
+  <span style="margin-top:.3rem;display:block">FINRA National Financial Capability Study &middot; Lusardi &amp; Mitchell (2014) &middot; Journal of Financial Literacy and Wellbeing</span>
+</footer>
+
+<script>
+var topics = [
+  {id:1,cat:'Banking',icon:'🏦',title:'How a Bank Account Works',preview:'A bank is a safe place to store your money — and it can actually grow while it sits there.',body:'<p>A <strong>bank account</strong> is simply a place to keep your money safe. When you deposit money, the bank holds it for you and you can take it out whenever you need it.</p><div class="tip">&#128161; <strong>Think of it like this:</strong> Imagine giving your most trusted neighbor your cash to hold — except the bank is regulated by the government. Your money up to $250,000 is protected even if the bank closes. That protection is called <strong>FDIC insurance</strong>.</div><p>Two main account types:</p><ul><li><strong>Checking account</strong> — for everyday spending using a debit card or bill pay.</li><li><strong>Savings account</strong> — for money you don\'t need right away. The bank pays you <strong>interest</strong> just for keeping money there.</li></ul><p>You do <em>not</em> need to be a U.S. citizen to open a bank account. Many banks accept passports or foreign IDs.</p>'},
+  {id:2,cat:'Credit',icon:'📊',title:'What is a Credit Score?',preview:'Your credit score is like a reputation number that tells lenders how trustworthy you are with money.',body:'<p>A <strong>credit score</strong> is a number between 300 and 850. The higher the number, the better. It tells banks and landlords how reliable you are when borrowing money.</p><div class="tip">&#128161; <strong>Simple analogy:</strong> Imagine borrowing $20 from a coworker. They\'re more likely to say yes if they know you\'ve paid people back before. Your credit score is that track record — but for banks.</div><p>Your score is affected by:</p><ul><li><strong>Payment history (35%)</strong> — Do you pay bills on time?</li><li><strong>Amount owed (30%)</strong> — How much of your credit are you using?</li><li><strong>Length of history (15%)</strong> — How long have you had credit?</li><li><strong>New credit (10%)</strong> — Have you applied recently?</li><li><strong>Types of credit (10%)</strong> — Do you have a mix of loans and cards?</li></ul><p>New to the U.S.? Start building credit with a <strong>secured credit card</strong> — you put down a small deposit and use it like a regular card.</p>'},
+  {id:3,cat:'Saving',icon:'💰',title:'How to Start Saving Money',preview:'Saving doesn\'t mean you need to have a lot of money first. It just means setting aside a little, consistently.',body:'<p>Saving money is simply spending <strong>less than you earn</strong> and putting the difference somewhere safe. Even $5 or $10 a week adds up over time.</p><div class="tip">&#128161; <strong>Pay Yourself First:</strong> Before paying any bill, move a small amount into savings. Treat it like a bill you owe — to yourself.</div><p>A simple starting budget — the <strong>50/30/20 rule</strong>:</p><ul><li><strong>50%</strong> — Needs (rent, food, transportation)</li><li><strong>30%</strong> — Wants (dining out, fun)</li><li><strong>20%</strong> — Savings and debt payoff</li></ul><p>Start with an <strong>emergency fund</strong> — money you don\'t touch unless something unexpected happens. Aim for 3 months of expenses over time.</p>'},
+  {id:4,cat:'Credit',icon:'💳',title:'Credit Cards: Friend or Foe?',preview:'Credit cards can help or hurt you depending on how you use them. Here\'s the plain truth.',body:'<p>A <strong>credit card</strong> lets you buy things now and pay later. Pay the full balance every month and you pay <em>zero</em> interest.</p><div class="tip">&#128161; <strong>The key rule:</strong> If you only pay the minimum each month, you could end up paying back much more than you originally spent. Credit card interest rates (APR) are often 20-30%.</div><p>Credit cards <strong>can be useful</strong> for:</p><ul><li>Building your credit score</li><li>Earning cash back or rewards</li><li>Fraud protection</li></ul><p>They <strong>can be harmful</strong> if you spend more than you can pay back. Only charge what you can afford to pay off each month.</p>'},
+  {id:5,cat:'Taxes',icon:'📝',title:'Understanding U.S. Taxes',preview:'Taxes can be confusing — especially in a new country. Here\'s what you actually need to know.',body:'<p><strong>Taxes</strong> are money paid to the government that funds schools, roads, and hospitals. Most workers pay <strong>income tax</strong> — a percentage of what they earn.</p><div class="tip">&#128161; <strong>Important:</strong> Even if you are undocumented or lack a Social Security Number, you may still need to file taxes. You can apply for an <strong>ITIN</strong> (Individual Taxpayer Identification Number) to file legally.</div><p>Key terms:</p><ul><li><strong>W-2</strong> — Form from your employer showing your earnings and taxes paid</li><li><strong>Tax refund</strong> — Money returned if you overpaid during the year</li><li><strong>Deduction</strong> — Expenses that reduce the income you\'re taxed on</li></ul><p>Free tax help is available through <strong>VITA</strong> (Volunteer Income Tax Assistance) for people earning under $67,000.</p>'},
+  {id:6,cat:'College Aid',icon:'🎓',title:'College Financial Aid (FAFSA)',preview:'FAFSA can help pay for college — but many families don\'t know they qualify or how to apply.',body:'<p>The <strong>FAFSA</strong> is a form you fill out to apply for money to help pay for college. It can result in grants (free money), loans (borrowed money), and work-study programs.</p><div class="tip">&#128161; <strong>Key fact:</strong> A <strong>grant</strong> is money you do NOT have to pay back. A <strong>loan</strong> is money you DO pay back with interest. Always maximize grants first.</div><p>Even with immigration status questions, many students qualify:</p><ul><li>U.S. citizens and permanent residents qualify for federal aid</li><li>Undocumented students may qualify for <strong>state aid</strong> in many states</li><li>DACA recipients qualify for state aid in several states</li></ul><p>The FAFSA opens <strong>October 1st</strong> each year. Submit as early as possible — some aid is first-come, first-served.</p>'},
+  {id:7,cat:'Saving',icon:'📈',title:'What is Compound Interest?',preview:'Compound interest is why saving even tiny amounts early can change your life.',body:'<p><strong>Compound interest</strong> means you earn interest on your interest. It\'s money making more money — automatically, over time.</p><div class="tip">&#128161; <strong>Example:</strong> Put $1,000 in an account earning 5%/year.<br>Year 1: $1,050 &bull; Year 10: $1,629 &bull; Year 30: $4,322<br>You did nothing — the money grew on its own.</div><p>Two things supercharge compound interest:</p><ul><li><strong>Time</strong> — Starting at 22 vs. 32 can mean hundreds of thousands of dollars difference by retirement.</li><li><strong>Rate</strong> — A savings account might offer 4-5%. Index funds have historically grown ~7-10% per year on average.</li></ul><p>Compound interest also works <strong>against you</strong> with debt — which is why paying off credit cards fast saves you a lot of money.</p>'},
+  {id:8,cat:'Banking',icon:'🏠',title:'Renting vs. Buying a Home',preview:'Owning a home is part of the American Dream — but renting isn\'t throwing money away either.',body:'<p>There\'s a common saying that renting is "throwing money away." That\'s not quite true. Both have real pros and cons.</p><div class="tip">&#128161; <strong>Simple truth:</strong> Renting gives you flexibility. Buying builds equity (ownership value) over time. Neither is universally better.</div><p><strong>Renting makes sense when:</strong></p><ul><li>You might move in the next few years</li><li>You don\'t have a large down payment saved</li><li>Your credit score is still being built</li></ul><p><strong>Buying makes sense when:</strong></p><ul><li>You plan to stay 5+ years</li><li>You can afford the down payment (typically 3-20%)</li><li>Your income is stable and credit is good</li></ul>'},
+  {id:9,cat:'Taxes',icon:'🧾',title:'What Are Tax Deductions?',preview:'Deductions reduce how much of your income gets taxed — which can save you real money every year.',body:'<p>A <strong>tax deduction</strong> lowers your taxable income — the amount the government uses to calculate what you owe.</p><div class="tip">&#128161; <strong>Example:</strong> If you earned $40,000 and have $5,000 in deductions, the government taxes you as if you earned $35,000. That could save you $600-$1,500.</div><p>Common deductions and credits:</p><ul><li><strong>Standard deduction</strong> — A flat amount everyone gets automatically</li><li><strong>Student loan interest</strong> — Up to $2,500 per year</li><li><strong>Child tax credit</strong> — If you have children</li><li><strong>Earned Income Tax Credit (EITC)</strong> — Can return $600-$7,000+ for low-to-moderate income workers</li></ul><p>Many working families do not claim all credits they are entitled to. A free VITA tax preparer can help you claim everything you deserve.</p>'}
+];
+
+var questions = [
+  {cat:'Banking',q:'What does FDIC insurance protect?',opts:['Your car from accidents','Your bank deposits up to $250,000','Your stock market investments','Your health expenses'],ans:1,exp:'The FDIC protects your bank deposits up to $250,000 per bank. This means your money is safe even if the bank goes out of business.'},
+  {cat:'Banking',q:'What is the main difference between a checking and savings account?',opts:['Savings accounts have debit cards; checking accounts do not','Checking accounts earn more interest','Checking is for everyday spending; savings helps grow money over time','There is no difference'],ans:2,exp:'A checking account is designed for frequent transactions. A savings account is for storing money you do not need immediately — and typically earns interest.'},
+  {cat:'Banking',q:'Can immigrants without a Social Security Number open a U.S. bank account?',opts:['No, SSN is always required','Yes, many banks accept a passport or foreign ID','Only with a green card','Only at credit unions'],ans:1,exp:'Many banks and credit unions accept a passport, consular ID, or ITIN to open an account. You do not need to be a citizen or have an SSN.'},
+  {cat:'Credit',q:'What credit score range is generally considered "good"?',opts:['300-500','500-580','670-739','900-1000'],ans:2,exp:'Credit scores range from 300 to 850. A score of 670-739 is considered good. People with good scores typically get approved for loans at lower interest rates.'},
+  {cat:'Credit',q:'Which factor has the BIGGEST impact on your credit score?',opts:['Types of credit you have','How many accounts you opened recently','Your payment history','How long you have had credit'],ans:2,exp:'Payment history makes up 35% of your score — the largest single factor. Paying bills on time consistently is the single best thing you can do for your credit.'},
+  {cat:'Credit',q:'What is a secured credit card?',opts:['A card only for real estate purchases','A card that requires a cash deposit to help build credit','A card with no spending limit','A card issued by the government'],ans:1,exp:'A secured credit card requires a deposit as collateral. Your credit limit equals your deposit. It is a great tool for building credit because it reports to credit bureaus just like a regular card.'},
+  {cat:'Saving',q:'In the 50/30/20 rule, what does the "20" represent?',opts:['20% for entertainment','20% for food and clothing','20% for savings and debt repayment','20% for transportation'],ans:2,exp:'The 50/30/20 rule suggests 50% for needs, 30% for wants, and 20% for savings and paying off debt. It is a simple guideline to help balance spending and saving.'},
+  {cat:'Saving',q:'What is an emergency fund?',opts:['Money saved specifically for vacations','A government program for low-income families','Money set aside to cover unexpected expenses like job loss or medical bills','A type of investment account'],ans:2,exp:'An emergency fund is your financial safety net — typically 3-6 months of living expenses. It protects you from going into debt when unexpected things happen.'},
+  {cat:'Saving',q:'What is compound interest?',opts:['Interest charged only on the original amount','Interest earned on both the original amount AND previously earned interest','A late payment penalty fee','A type of investment tax'],ans:1,exp:'Compound interest means you earn interest on your interest. Over time this snowball effect can dramatically grow your savings. Starting early takes maximum advantage of compounding.'},
+  {cat:'Taxes',q:'What is an ITIN?',opts:['A type of U.S. bank account','A tax ID number for people who cannot get a Social Security Number','A government benefit for immigrants','An investment tracking number'],ans:1,exp:'An ITIN (Individual Taxpayer Identification Number) is issued by the IRS so people without an SSN — including some immigrants — can file taxes legally regardless of immigration status.'},
+  {cat:'Taxes',q:'What is a tax refund?',opts:['Extra money the government gives you as a bonus','Money returned because you overpaid taxes during the year','A loan from the IRS','A penalty for filing late'],ans:1,exp:'A tax refund happens when you paid more taxes throughout the year than you actually owed. The government returns the difference. It is your own money coming back to you.'},
+  {cat:'Taxes',q:'What is the Earned Income Tax Credit (EITC)?',opts:['A loan for small businesses','A tax break for high earners','A refundable credit that can give low-to-moderate income workers thousands of dollars back','A penalty for not working enough'],ans:2,exp:'The EITC is one of the most valuable tax credits for working families. Depending on income and number of children it can return $600 to over $7,000. Many eligible people never claim it.'},
+  {cat:'College Aid',q:'What does FAFSA stand for?',opts:['Federal Aid for Scholarship Applications','Free Application for Federal Student Aid','Financial Assistance for Students Abroad','Federal Account for Saving Applications'],ans:1,exp:'FAFSA stands for Free Application for Federal Student Aid. It is the form you complete to determine eligibility for federal grants, loans, and work-study programs for college.'},
+  {cat:'College Aid',q:'What is the difference between a grant and a student loan?',opts:['Grants have higher interest rates','Both must be paid back','Grants are free money; loans must be paid back with interest','Loans are only for graduate students'],ans:2,exp:'A grant is a gift — you do not pay it back. A loan is borrowed money you must repay over time with interest. Always maximize grants before accepting loans.'},
+  {cat:'College Aid',q:'When should you submit your FAFSA?',opts:['Anytime during the school year','As early as possible after October 1st','Only in the spring semester','Only after being accepted to college'],ans:1,exp:'The FAFSA opens October 1st each year. Submit it as early as possible because some financial aid programs have limited funds and give money on a first-come, first-served basis.'}
+];
+
+// STATE
+var state = {phase:'start',selCats:[],pool:[],cur:0,answers:[],answered:false};
+
+// RENDER TOPICS
+function renderTopics(filter) {
+  filter = filter || 'all';
+  var cats = ['all','Banking','Credit','Saving','Taxes','College Aid'];
+  var tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  cats.forEach(function(c) {
+    var b = document.createElement('button');
+    b.className = 'tab-btn' + (c === filter ? ' active' : '');
+    b.textContent = c === 'all' ? 'All Topics' : c;
+    b.onclick = function() { renderTopics(c); };
+    tabsEl.appendChild(b);
+  });
+  var grid = document.getElementById('topicGrid');
+  grid.innerHTML = '';
+  topics.forEach(function(t) {
+    if (filter !== 'all' && t.cat !== filter) return;
+    var d = document.createElement('div');
+    d.className = 'topic-card';
+    d.innerHTML = '<span class="topic-icon">' + t.icon + '</span><h3>' + t.title + '</h3><p>' + t.preview + '</p><span class="read-more">Read more &rarr;</span>';
+    d.onclick = function() { openModal(t.id); };
+    grid.appendChild(d);
+  });
+}
+
+// MODAL
+function openModal(id) {
+  var t = topics.find(function(x){return x.id===id;});
+  document.getElementById('mIcon').textContent = t.icon;
+  document.getElementById('mTitle').textContent = t.title;
+  document.getElementById('mCat').textContent = t.cat;
+  document.getElementById('mBody').innerHTML = t.body;
+  document.getElementById('overlay').className = 'overlay open';
+  document.body.style.overflow = 'hidden';
+}
+document.getElementById('mClose').onclick = function() {
+  document.getElementById('overlay').className = 'overlay';
+  document.body.style.overflow = '';
+};
+document.getElementById('overlay').onclick = function(e) {
+  if (e.target === this) { this.className = 'overlay'; document.body.style.overflow = ''; }
+};
+
+// QUIZ
+function renderQuiz() {
+  var card = document.getElementById('quizCard');
+  if (state.phase === 'start') {
+    var cats = [];
+    questions.forEach(function(q){if(cats.indexOf(q.cat)<0)cats.push(q.cat);});
+    card.innerHTML = '<div class="quiz-start-inner"><div style="font-size:3rem;margin-bottom:.8rem">&#129504;</div><h3>Knowledge Check</h3><p>Choose topics you want to be quizzed on, or leave all unselected to get a mix of everything.</p><div class="cat-chips" id="chips"></div><button class="btn btn-gold" onclick="startQuiz()" style="font-size:1rem;padding:.85rem 2.2rem">Start Quiz &rarr;</button></div>';
+    var chips = document.getElementById('chips');
+    cats.forEach(function(c) {
+      var b = document.createElement('button');
+      b.className = 'cat-chip';
+      b.textContent = c;
+      b.onclick = function() {
+        b.classList.toggle('on');
+        var i = state.selCats.indexOf(c);
+        if (i < 0) state.selCats.push(c); else state.selCats.splice(i,1);
+      };
+      chips.appendChild(b);
+    });
+  } else if (state.phase === 'question') {
+    var q = state.pool[state.cur];
+    var total = state.pool.length;
+    var pct = (state.cur / total) * 100;
+    var letters = ['A','B','C','D'];
+    card.innerHTML =
+      '<div class="prog-wrap"><div class="prog-row"><span>Question ' + (state.cur+1) + ' of ' + total + '</span><span>' + state.answers.filter(function(a){return a.c;}).length + ' correct</span></div><div class="prog-bar"><div class="prog-fill" style="width:' + pct + '%"></div></div></div>' +
+      '<div class="q-cat">' + q.cat + '</div>' +
+      '<div class="q-text">' + q.q + '</div>' +
+      '<div class="options" id="opts">' +
+        q.opts.map(function(o,i){ return '<button class="opt" id="opt' + i + '" onclick="pick(' + i + ')"><span class="opt-letter">' + letters[i] + '</span><span>' + o + '</span></button>'; }).join('') +
+      '</div>' +
+      '<div class="feedback" id="fb"></div>' +
+      '<div class="quiz-nav"><button class="btn btn-teal" id="nxt" onclick="next()" style="display:none">' + (state.cur+1 < total ? 'Next Question &rarr;' : 'See Results &#127881;') + '</button></div>';
+  } else {
+    var correct = state.answers.filter(function(a){return a.c;}).length;
+    var tot = state.answers.length;
+    var pct2 = Math.round(correct/tot*100);
+    var circ = 2*Math.PI*54;
+    var filled = circ - (pct2/100)*circ;
+    var msg, sub;
+    if(pct2>=90){msg='&#127942; Outstanding!';sub='You have a strong financial foundation. Keep building on it!';}
+    else if(pct2>=70){msg='&#11088; Great work!';sub='You know more than most people. Review a few topics to sharpen up.';}
+    else if(pct2>=50){msg='&#128218; Good effort!';sub='Solid start. Revisit the learn section on topics you missed.';}
+    else{msg='&#127807; Keep growing!';sub='Every expert started at the beginning. Read the topic cards and try again!';}
+    card.innerHTML = '<div class="results">' +
+      '<div class="score-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#E0DAD0" stroke-width="8"/><circle cx="60" cy="60" r="54" fill="none" stroke="#1A6B6B" stroke-width="8" stroke-dasharray="' + circ + '" stroke-dashoffset="' + filled + '" stroke-linecap="round"/></svg><div class="ring-inner"><div class="score-num">' + correct + '</div><div class="score-of">out of ' + tot + '</div></div></div>' +
+      '<div class="res-msg">' + msg + '</div><div class="res-sub">' + sub + '</div>' +
+      '<div class="breakdown">' + state.answers.map(function(a,i){ return '<div class="bd-item"><span>' + (i+1) + '. ' + a.q.substring(0,50) + (a.q.length>50?'...':'') + '</span><span class="' + (a.c?'bd-c':'bd-w') + '">' + (a.c?'&#10003;':'&#10007;') + '</span></div>'; }).join('') + '</div>' +
+      '<div class="res-btns"><button class="btn btn-gold" onclick="startQuiz()">Retake</button><button class="btn btn-teal" onclick="resetQuiz()">New Topics</button><a href="#learn" class="btn" style="background:var(--border);color:var(--text)">Review Topics</a></div>' +
+      '</div>';
+  }
+}
+
+function startQuiz() {
+  var cats = state.selCats.length > 0 ? state.selCats : questions.map(function(q){return q.cat;}).filter(function(c,i,a){return a.indexOf(c)===i;});
+  var pool = questions.filter(function(q){return cats.indexOf(q.cat)>=0;});
+  pool = pool.sort(function(){return Math.random()-.5;}).slice(0,10);
+  state.pool = pool; state.cur = 0; state.answers = []; state.answered = false; state.phase = 'question';
+  renderQuiz();
+}
+
+function resetQuiz() {
+  state.phase = 'start'; state.selCats = []; renderQuiz();
+}
+
+function pick(idx) {
+  if (state.answered) return;
+  state.answered = true;
+  var q = state.pool[state.cur];
+  var correct = idx === q.ans;
+  state.answers.push({q:q.q,c:correct});
+  ['opt0','opt1','opt2','opt3'].forEach(function(id,i){
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.disabled = true;
+    if (i === q.ans) el.classList.add('correct');
+    else if (i === idx && !correct) el.classList.add('wrong');
+  });
+  var fb = document.getElementById('fb');
+  fb.className = 'feedback show ' + (correct?'c':'w');
+  fb.innerHTML = '<strong>' + (correct ? '&#9989; That\'s right!' : '&#10060; Not quite.') + '</strong> ' + q.exp;
+  document.getElementById('nxt').style.display = 'flex';
+}
+
+function next() {
+  state.cur++;
+  state.answered = false;
+  if (state.cur >= state.pool.length) state.phase = 'results';
+  renderQuiz();
+}
+
+// INIT
+renderTopics();
+renderQuiz();
+</script>
+</body>
+</html>
